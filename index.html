@@ -95,7 +95,6 @@ aside{position:fixed;inset:0 auto 0 0;background:var(--surface);width:var(--side
 .brand small{font:500 .765rem/1.2 var(--text);margin-top:5px;letter-spacing:0}
 .brand::before,.compact::before{content:"";flex:none;width:38px;aspect-ratio:465/483;background:var(--fin-logo) center/contain no-repeat;transform:translateY(-3px)}
 .compact::before{width:27px;margin-right:7px;transform:translateY(-2px)}
-[data-palette=night] :is(.brand,.compact)::before{background-color:white;border:3px solid white;border-radius:6px;transform:none}
 nav{display:flex;flex-direction:column;flex:1}
 .group{margin:23px 0 4px}
 .group>div{color:var(--muted);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;padding:0 14px 9px;font-weight:600}
@@ -1224,6 +1223,11 @@ const palettes=[
  ['iris','Сирень','#2d1f60','#dccaff','#f4f3fa'],
  ['night','Полночь','#102c34','#a2f6d5','#10151d']
 ];
+// Оба знака находятся на одном встроенном листе. Меняем только область показа.
+const logoLink=document.querySelector('link[rel="icon"]');
+const standardLogo=logoLink.href;
+const midnightLogo=standardLogo.replace(encodeURIComponent('967 2117 465 483'),encodeURIComponent('2703 785 465 483'));
+let activeLogo;
 const firstPalette=htmlRoot.dataset.default;
 const paletteKey='finu-palette-v2:'+firstPalette;
 let paletteOrigin;
@@ -1242,6 +1246,12 @@ function paletteButton(){
 function applyPalette(value,persist=true){
  const p=palettes.find(p=>p[0]===value)||palettes.find(p=>p[0]===firstPalette)||palettes[0];
  htmlRoot.dataset.palette=p[0];
+ const logo=p[0]==='night'?midnightLogo:standardLogo;
+ if(activeLogo!==logo){
+   htmlRoot.style.setProperty('--fin-logo','url("'+logo+'")');
+   if(activeLogo || logo!==standardLogo)logoLink.href=logo;
+   activeLogo=logo;
+ }
  document.querySelectorAll('.themeSwitch').forEach(b=>{
    b.setAttribute('aria-label','Палитра, '+p[1]);
    b.querySelector('.swatch').outerHTML=swatches(p);
@@ -1294,6 +1304,7 @@ function downloadPalette(){
  const [key,name]=currentPalette();
  const clone=htmlRoot.cloneNode(true);
  clone.dataset.default=key;
+ clone.querySelector('link[rel="icon"]').href=standardLogo;
  clone.removeAttribute('style');
  clone.querySelector('#app').replaceChildren();
  clone.querySelector('#app').removeAttribute('class');
@@ -1348,7 +1359,6 @@ const tabs=(prefix,values,selected)=>`<div class="tabs">${values.map(([k,t])=>`<
 const avatar=i=>`<span class="avatar p${i}">${profiles[i].initials}</span>`;
 
 const active=()=>Math.min(3,Math.max(0,step-2));
-document.documentElement.style.setProperty('--fin-logo','url("'+document.querySelector('link[rel="icon"]').href+'")');
 const brand=`<a class="brand" href="#home" aria-label="ФинУ 4.0, главная"><span>ФинУ 4.0</span></a>`;
 const navLink=(key,title=nav[key][1])=>`<a href="#${key}" ${key===page?'aria-current="page"':''}>${icon(nav[key][0])}${title}</a>`;
 function navigation(){
