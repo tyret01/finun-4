@@ -1367,7 +1367,7 @@ function navigation(){
  ${navLink('home')}${navLink('twin','Мой профиль')}${navLink('task')}${navLink('wallet','Кошелёк')}</div>
  <div class="group"><div>Университет</div>
  ${navLink('launch')}${navLink('heat')}${navLink('data')}${navLink('ethics')}</div>
- <div class="utilities">${button('guide','Сценарий защиты','plain','presentation')}${button('about','О проекте','plain','info')}${button('reset','Сбросить демо','plain','rotate-ccw')}</div>
+ <div class="utilities">${button('about','О проекте','plain','info')}${button('reset','Сбросить демо','plain','rotate-ccw')}</div>
  </nav>`;
 }
 const coin=`<svg class="coin" viewBox="0 0 32 32" width="23" height="23" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e1a438"/><circle cx="16" cy="15" r="14" fill="#ffda77"/><circle cx="16" cy="15" r="11.5" stroke="#cf9024"/><path d="M12.5 22V9H21m-10 6h8" stroke="#925600" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -1642,17 +1642,11 @@ function execute(){
  show('Итоги пилота',row('rocket','Сервис «Смена» запущен','16 мая 2030 года · 90 000 ₽ выручки за первый пилот. Время подготовки смены сократилось на 15 минут в тесте.')+button('metrics','Метрики запуска'));
 }
 
-const guide=[
- ['0–2 мин · Диагностика и стратегия','Выберите ячейку карты барьеров. Объясните, почему общий каталог и наставник помогают первокурснику получить задачу уже в сентябре.','heat'],
- ['2–4 мин · Технологии','Поменяйте горизонт, откройте проверку на прошлых годах. Проследите путь от запроса банка до профиля.','data'],
- ['4–8 мин · Самостоятельная проверка','Начните с Алины. Пройдите модуль и решите задачу. Подтвердите +100, проверьте историю. Сравните с Ильёй. Откройте этику и проверьте авторство.','profiles'],
- ['8–9 мин · Итог','Покажите путь до пилота и объясните отличие выручки от инвестиций.','launch']
-];
 function info(){
  show('Архитектура Финуниверситета 4.0',`<p>«От цифрового следа к экосистеме смыслов» · Траектория А «Цифровой шторм». Учебный проект по дисциплине «Финансовый университет: история и современность».</p>
  ${note('Это студенческий прототип. Банк, профили, операции, патенты, прогнозы и стартапы смоделированы. Тьютор подбирает задания по заданным правилам. Внешние нейросети не используются. Прогресс сохраняется в этом браузере, если доступно локальное хранилище.')}
  <h3>Источники</h3><p>Основа прототипа — задание к семинару и план команды по траектории А. Публикации Финансового университета доступны при подключении к интернету.</p>
- ${[['Университет 4.0 · статистика кооперации','https://www.fa.ru/university/structure/university/uso/press-service/press-releases/universitet-4-0-evolyutsiya-ot-khranitelya-znaniy-k-drayveru-innovatsiy'],['Кодекс этики · раздел 3.2','https://chelyabinsk.fa.ru/upload/medialibrary/544/qbhpbzyj1mspfga19xbwmdiq21oipo2d/6.-Prikaz-_-0879_o-ot-31.03.2025-Ob-utverzhdenii-Kodeksa-etiki-Finansovogo-universiteta.pdf#page=6'],['Музей финансов · История денег России','https://www.library.fa.ru/files/University/Pachkalov.pdf']].map(([t,url])=>`<p><a href="${url}" target="_blank" rel="noopener noreferrer">${t}</a></p>`).join('')}${button('guide','Сценарий защиты','outline')}`);
+ ${[['Университет 4.0 · статистика кооперации','https://www.fa.ru/university/structure/university/uso/press-service/press-releases/universitet-4-0-evolyutsiya-ot-khranitelya-znaniy-k-drayveru-innovatsiy'],['Кодекс этики · раздел 3.2','https://chelyabinsk.fa.ru/upload/medialibrary/544/qbhpbzyj1mspfga19xbwmdiq21oipo2d/6.-Prikaz-_-0879_o-ot-31.03.2025-Ob-utverzhdenii-Kodeksa-etiki-Finansovogo-universiteta.pdf#page=6'],['Музей финансов · История денег России','https://www.library.fa.ru/files/University/Pachkalov.pdf']].map(([t,url])=>`<p><a href="${url}" target="_blank" rel="noopener noreferrer">${t}</a></p>`).join('')}`);
 }
 function render(){
  hidePalette();
@@ -1714,7 +1708,6 @@ document.addEventListener('click',e=>{
   if(page==='launch'){modal.close();render();requestAnimationFrame(jumpToMetrics)}
   else{window.addEventListener('hashchange',()=>requestAnimationFrame(jumpToMetrics),{once:true});go('launch')}
   break;
- case 'guide':show('Сценарий защиты · 9 минут',guide.map(([t,p,a])=>`<button class="pick" data-a="${a}"><span><b>${t}</b><small>${p}</small></span></button>`).join('')+button('reset','Сбросить перед репетицией','link','rotate-ccw'));break;
  case 'do':execute();break;
  case 'confirm':
   if(k===2&&step>k)return show('Решение уже принято',`<p>Преподаватель подтвердил решение 18 сентября 2026 года. В истории уже есть одна запись на 100 FinCoin.</p>${note('Баланс не изменился. У вас '+bal+' FinCoin.')}${button('wallet','Открыть кошелёк')}`);
